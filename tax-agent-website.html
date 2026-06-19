@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Professional Solutions - Accounting & Tax Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --accent: #d4704f;
+            --light-bg: #f8f7f5;
+            --text: #2c3e50;
+            --text-light: #6b7280;
+            --border: #e5e1da;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #ffffff;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2a5180 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .cta-button:hover {
+            background-color: #c25f42;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Service Categories */
+        .category {
+            margin-bottom: 2rem;
+        }
+
+        .category h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 0.6rem 0;
+            color: var(--text-light);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Why Choose Us */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .benefit {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .benefit p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Business Structure Section */
+        .structure-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .structure-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .structure-card:hover {
+            border-color: var(--accent);
+            background-color: var(--light-bg);
+        }
+
+        .structure-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+        }
+
+        .structure-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--light-bg);
+            padding: 3rem;
+            border-radius: 6px;
+            margin-top: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            section {
+                padding: 2.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Tax Pro Solutions</div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#business-structure">Business Setup</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Expert Tax & Accounting Services</h1>
+            <p>Comprehensive bookkeeping, tax returns, and business guidance for individuals, partnerships, trusts, and companies</p>
+            <a href="#contact" class="cta-button">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Tailored solutions for your tax and accounting needs</p>
+            
+            <div class="service-card">
+                <h3>📊 Bookkeeping Services</h3>
+                <p>Keep your financial records organized and compliant. We handle daily transactions, bank reconciliation, and financial statement preparation to give you clarity on your business performance.</p>
+            </div>
+
+            <div class="category">
+                <h4>Income Tax Returns</h4>
+                <ul class="service-list">
+                    <li>Individual tax returns with maximum deductions</li>
+                    <li>Trust tax returns and distributions</li>
+                    <li>Partnership returns</li>
+                    <li>Company tax returns and franking credits</li>
+                    <li>Capital gains tax planning</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>📋 Business Activity Statements (BAS)</h3>
+                <p>We prepare and lodge your BAS on time, ensuring accurate GST and PAYG tax reporting. Never worry about compliance deadlines again.</p>
+            </div>
+
+            <div class="category">
+                <h4>Additional Services</h4>
+                <ul class="service-list">
+                    <li>Tax minimization strategies</li>
+                    <li>Superannuation advice</li>
+                    <li>Quarterly tax planning</li>
+                    <li>Financial performance reviews</li>
+                    <li>Loan documentation and compliance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Structure Section -->
+    <section id="business-structure">
+        <div class="container">
+            <h2>Business Structure Advice & Setup</h2>
+            <p class="section-subtitle">Choose the right structure for your business and set up with confidence</p>
+            
+            <p style="color: var(--text-light); margin-bottom: 2rem;">Your business structure affects your tax obligations, liability protection, and administrative requirements. We provide expert advice on the best structure for your situation and handle the complete setup process.</p>
+
+            <div class="structure-cards">
+                <div class="structure-card">
+                    <h4>👤 Sole Trader</h4>
+                    <p>Simple to set up and manage. Ideal for freelancers and small service businesses with straightforward tax obligations.</p>
+                </div>
+                <div class="structure-card">
+                    <h4>🏢 Partnership</h4>
+                    <p>Share ownership and profits. We handle partnership agreements, tax returns, and profit distribution structures.</p>
+                </div>
+                <div class="structure-card">
+                    <h4>🛡️ Company</h4>
+                    <p>Separate legal entity with liability protection. We manage company registration, compliance, and tax optimization.</p>
+                </div>
+                <div class="structure-card">
+                    <h4>🏛️ Trust</h4>
+                    <p>Flexible ownership and asset protection. We structure trusts and manage complex tax and distribution requirements.</p>
+                </div>
+            </div>
+
+            <div style="background: var(--light-bg); padding: 2rem; border-radius: 6px; margin-top: 2rem;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">Our Setup Process</h4>
+                <ul class="service-list">
+                    <li><strong>Structure Assessment:</strong> Review your goals and recommend optimal business structure</li>
+                    <li><strong>Registration & Lodgement:</strong> Handle ABN, ACN, GST registration and all government forms</li>
+                    <li><strong>Bank Account Setup:</strong> Guide on business banking requirements</li>
+                    <li><strong>Tax File Number Setup:</strong> Ensure proper TFN allocation and employee tax setup</li>
+                    <li><strong>Accounting System:</strong> Recommend and set up suitable accounting software</li>
+                    <li><strong>Compliance Calendar:</strong> Establish a system for all tax and compliance deadlines</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <p class="section-subtitle">We're committed to your financial success</p>
+            
+            <div class="benefits">
+                <div class="benefit">
+                    <div class="benefit-icon">⏱️</div>
+                    <h4>Timely & Reliable</h4>
+                    <p>Meet all compliance deadlines. Your tax returns and BAS lodgements are prepared and submitted on time, every time.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">💰</div>
+                    <h4>Tax Optimization</h4>
+                    <p>Maximize deductions and minimize tax liability. We identify opportunities to legally reduce your tax burden.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">🤝</div>
+                    <h4>Personalized Service</h4>
+                    <p>Direct access to experienced tax professionals. No call centres—just genuine, attentive guidance for your business.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">📈</div>
+                    <h4>Business Insights</h4>
+                    <p>Clear financial reports and advice. Understand your business performance and plan for growth with confidence.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">🔒</div>
+                    <h4>Confidentiality</h4>
+                    <p>Your financial information is secure and confidential. We follow strict professional and legal standards.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">✅</div>
+                    <h4>ATO Compliance</h4>
+                    <p>Fully compliant with all ATO requirements. Peace of mind knowing your tax affairs are managed to the highest standard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p class="section-subtitle">Ready to take control of your tax and accounting?</p>
+            
+            <div class="contact-section">
+                <h3 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Contact Us Today</h3>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h4>📞 Phone</h4>
+                        <p>(02) 9XXX XXXX</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>hello@taxprosolutions.com.au</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Location</h4>
+                        <p>Sydney, NSW</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="color: var(--text-light); margin-bottom: 1.5rem;">Or fill out the form below and we'll get back to you within 24 hours</p>
+                    <form style="display: inline-block; width: 100%; max-width: 500px;">
+                        <div style="margin-bottom: 1rem;">
+                            <input type="text" placeholder="Your Name" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px; font-size: 0.95rem;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <input type="email" placeholder="Your Email" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px; font-size: 0.95rem;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <textarea placeholder="Tell us about your needs..." style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px; font-size: 0.95rem; resize: vertical; min-height: 120px;"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Tax Pro Solutions. All rights reserved. | ABN: XX XXX XXX XXX</p>
+    </footer>
+</body>
+</html>
